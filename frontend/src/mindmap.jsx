@@ -1,7 +1,6 @@
 
 import React, { useState } from "react";
-import "./MindMap.css";
-
+import "./mindmap.css";
 function MindMap({ title, onBack, onSave }) {
   const [mapTitle, setMapTitle] = useState(title || "Main Topic");
 
