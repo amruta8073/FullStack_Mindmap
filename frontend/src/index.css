@@ -1,0 +1,23 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f7f8fc;
+  color: #29263d;
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+button {
+  transition: 0.3s ease;
+}

@@ -1,0 +1,336 @@
+
+/* =================================
+   MINDSPACE - ROSE PASTEL THEME
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+.editor-page {
+  min-height: 100vh;
+  background: #F9E1E8;
+  padding: 22px;
+  color: #49333D;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* =================================
+   TOP HEADER
+================================= */
+
+.editor-header {
+  background: #FFFFFF;
+  padding: 18px 25px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  box-shadow: 0 5px 18px rgba(119, 55, 82, 0.08);
+  border: 1px solid #F2D3DE;
+}
+
+.editor-brand {
+  font-size: 23px;
+  font-weight: 800;
+  color: #A44769;
+  letter-spacing: 0.3px;
+}
+
+.editor-header h2 {
+  font-size: 19px;
+  color: #593A48;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+.editor-actions button,
+.editor-toolbar button {
+  padding: 11px 17px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 13px;
+  transition: 0.2s ease;
+}
+
+.back-btn {
+  background: #FBE8EE;
+  color: #873D5A;
+  border: 1px solid #F0C9D6 !important;
+}
+
+.back-btn:hover {
+  background: #F5D5E0;
+}
+
+.save-btn {
+  background: #B95779;
+  color: #FFFFFF;
+}
+
+.save-btn:hover {
+  background: #994362;
+}
+
+/* =================================
+   AI TOOLBAR
+================================= */
+
+.editor-toolbar {
+  background: #FFFFFF;
+  padding: 18px;
+  margin-top: 20px;
+  border-radius: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 15px rgba(119, 55, 82, 0.06);
+  border: 1px solid #F2D3DE;
+}
+
+.editor-toolbar input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 15px;
+  border: 1px solid #E8BFCF;
+  border-radius: 10px;
+  outline: none;
+  background: #FFFAFC;
+  color: #49333D;
+  font-size: 14px;
+}
+
+.editor-toolbar input::placeholder {
+  color: #A88A97;
+}
+
+.editor-toolbar input:focus {
+  border-color: #B95779;
+  box-shadow: 0 0 0 3px rgba(185, 87, 121, 0.12);
+}
+
+.editor-toolbar button {
+  background: #FBE8EE;
+  color: #873D5A;
+  border: 1px solid #F0C9D6;
+}
+
+.editor-toolbar button:hover {
+  background: #F3D5E0;
+  transform: translateY(-1px);
+}
+
+.editor-toolbar button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.editor-toolbar .delete-btn {
+  background: #FCE5E1;
+  color: #A13F35;
+  border-color: #F1C5BD;
+}
+
+.editor-toolbar .delete-btn:hover {
+  background: #F7D1CA;
+}
+
+.mindmap-error {
+  color: #A12E3B;
+  background: #FCE8E8;
+  border: 1px solid #EFC3C7;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 15px;
+}
+
+/* =================================
+   MIND MAP WORKSPACE
+================================= */
+
+.mindmap-canvas {
+  margin-top: 22px;
+  background: #FFF8FA;
+  border-radius: 20px;
+  padding: 22px;
+  min-height: 650px;
+  box-shadow: 0 5px 20px rgba(119, 55, 82, 0.07);
+  border: 1px solid #F0D2DC;
+  overflow: auto;
+}
+
+.canvas-heading {
+  margin-bottom: 18px;
+  padding-left: 5px;
+}
+
+.canvas-heading h3 {
+  color: #754254;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.canvas-heading p {
+  color: #92717F;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* SVG workspace */
+
+.mindmap-svg {
+  width: 100%;
+  min-width: 900px;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* =================================
+   MIND MAP NODES
+================================= */
+
+.mind-node {
+  transition: opacity 0.2s ease;
+}
+
+.mind-node:hover {
+  opacity: 0.85;
+}
+
+/* =================================
+   SELECTED TOPIC INFORMATION
+================================= */
+
+.editor-footer {
+  margin-top: 20px;
+  text-align: center;
+  padding: 25px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  color: #765463;
+  font-size: 14px;
+  border: 1px solid #F0D2DC;
+  box-shadow: 0 4px 15px rgba(119, 55, 82, 0.05);
+}
+
+.editor-footer h3 {
+  color: #A44769;
+  font-size: 20px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+}
+
+.editor-footer p {
+  color: #644B57;
+  line-height: 1.7;
+  margin: 6px 0;
+}
+
+/* =================================
+   SCROLLBAR
+================================= */
+
+.mindmap-canvas::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+.mindmap-canvas::-webkit-scrollbar-thumb {
+  background: #D9A6B8;
+  border-radius: 10px;
+}
+
+.mindmap-canvas::-webkit-scrollbar-track {
+  background: #FCEEF2;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 900px) {
+  .editor-header h2 {
+    font-size: 16px;
+  }
+
+  .editor-toolbar {
+    gap: 9px;
+  }
+
+  .editor-toolbar button {
+    flex: 1 1 140px;
+  }
+
+  .mindmap-svg {
+    min-width: 850px;
+  }
+}
+
+@media (max-width: 650px) {
+  .editor-page {
+    padding: 10px;
+  }
+
+  .editor-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .editor-brand {
+    font-size: 21px;
+  }
+
+  .editor-header h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .editor-actions {
+    width: 100%;
+  }
+
+  .editor-actions button {
+    flex: 1;
+  }
+
+  .editor-toolbar {
+    padding: 13px;
+  }
+
+  .editor-toolbar input {
+    min-width: 100%;
+  }
+
+  .editor-toolbar button {
+    flex: 1 1 100%;
+  }
+
+  .mindmap-canvas {
+    padding: 12px;
+    min-height: 450px;
+  }
+
+  .mindmap-svg {
+    min-width: 850px;
+  }
+
+  .editor-footer {
+    padding: 18px;
+  }
+}
