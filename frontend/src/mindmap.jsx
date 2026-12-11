@@ -1,6 +1,10 @@
 
 import React, { useState } from "react";
 import "./mindmap.css";
+
+// Render backend URL
+const API_BASE_URL = "https://fullstack-mindmap.onrender.com";
+
 function MindMap({ title, onBack, onSave }) {
   const [mapTitle, setMapTitle] = useState(title || "Main Topic");
 
@@ -61,14 +65,14 @@ function MindMap({ title, onBack, onSave }) {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/generate",
+        `${API_BASE_URL}/api/generate`,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json"
           },
           body: JSON.stringify({
-            topic: mapTitle
+            topic: mapTitle.trim()
           })
         }
       );
@@ -129,9 +133,12 @@ function MindMap({ title, onBack, onSave }) {
       setSelectedNode(1);
 
     } catch (err) {
-      console.error(err);
+      console.error("MindSpace AI Error:", err);
+
       setError(
-        err.message || "Could not connect to AI."
+        err.message === "Failed to fetch"
+          ? "Could not connect to the backend. Please check your internet connection or try again after a moment."
+          : err.message || "Could not connect to AI."
       );
     } finally {
       setLoading(false);
@@ -278,7 +285,7 @@ function MindMap({ title, onBack, onSave }) {
     alert("Your mind map has been saved!");
   };
 
-  // Draw each topic card (AI badge removed)
+  // Draw each topic card
   const drawNode = (node, x, y, type) => {
     const isSelected = selectedNode === node.id;
 
@@ -294,9 +301,7 @@ function MindMap({ title, onBack, onSave }) {
       lines.length * 21 + 30
     );
 
-    // Rose pink central topic
-    // Green learning branches
-    // Peach important subtopics
+    // Pastel colour palette
     const fill =
       type === "root"
         ? "#F7D3DF"

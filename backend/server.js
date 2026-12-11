@@ -1,3 +1,4 @@
+
 const mongoose = require("mongoose");
 const express = require("express");
 const cors = require("cors");
@@ -12,19 +13,54 @@ const PORT = process.env.PORT || 5000;
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
-  const MONGODB_URI = process.env.MONGODB_URI;
+const MONGODB_URI = process.env.MONGODB_URI;
 
-// Test backend connection
-app.get("/api/db-status", (req, res) => {
-  console.log("Database status route accessed!");
+// MongoDB connection helper
+let mongoConnectionPromise = null;
 
-  res.json({
-    message: "MindSpace database status route is working!",
-    connected: mongoose.connection.readyState === 1
-  });
+async function connectDB() {
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI is missing.");
+  }
+
+  if (mongoose.connection.readyState === 1) {
+    return;
+  }
+
+  if (!mongoConnectionPromise) {
+    mongoConnectionPromise = mongoose.connect(MONGODB_URI)
+      .then(() => {
+        console.log("MongoDB Atlas connected successfully!");
+      })
+      .catch((error) => {
+        mongoConnectionPromise = null;
+        throw error;
+      });
+  }
+
+  await mongoConnectionPromise;
+}
+
+// Test backend and database connection
+app.get("/api/db-status", async (req, res) => {
+  try {
+    await connectDB();
+
+    res.json({
+      message: "MindSpace backend and database are working!",
+      connected: true
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:", error.message);
+
+    res.status(500).json({
+      message: error.message,
+      connected: false
+    });
+  }
 });
 
-// Generate mind map using Gemini
+// Generate mind map using Gemini AI
 app.post("/api/generate", async (req, res) => {
   try {
     const { topic } = req.body;
@@ -37,7 +73,7 @@ app.post("/api/generate", async (req, res) => {
 
     if (!GEMINI_API_KEY) {
       return res.status(500).json({
-        error: "Gemini API key is missing. Check your backend .env file."
+        error: "Gemini API key is missing. Check Vercel environment variables."
       });
     }
 
@@ -127,20 +163,12 @@ Rules:
   }
 });
 
-if (!MONGODB_URI) {
-  console.error("MONGODB_URI is missing. Check your .env file.");
-  process.exit(1);
-}
+// Export Express app for Vercel
+module.exports = app;
 
-mongoose.connect(MONGODB_URI)
-  .then(() => {
-    console.log("MongoDB Atlas connected successfully!");
-
-    app.listen(PORT, () => {
-      console.log(`MindSpace Gemini Backend running on port ${PORT}`);
-    });
-  })
-  .catch((error) => {
-    console.error("MongoDB connection failed:", error.message);
-    process.exit(1);
+// Start local server only during local development
+if (process.env.VERCEL !== "1") {
+  app.listen(PORT, () => {
+    console.log(`MindSpace backend running on port ${PORT}`);
   });
+}
