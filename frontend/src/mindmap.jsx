@@ -3,8 +3,7 @@ import React, { useState } from "react";
 import "./mindmap.css";
 
 // Render backend URL
-const API_BASE_URL = "https://fullstack-mindmap.onrender.com";
-
+const API_BASE_URL = "https://fullstack-mindmap-1.onrender.com";
 function MindMap({ title, onBack, onSave }) {
   const [mapTitle, setMapTitle] = useState(title || "Main Topic");
 

@@ -14,6 +14,7 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 const GEMINI_MODEL =
   process.env.GEMINI_MODEL || "gemini-2.5-flash-lite";
 const MONGODB_URI = process.env.MONGODB_URI;
+console.log("Gemini API key loaded:", Boolean(GEMINI_API_KEY));
 
 // MongoDB connection helper
 let mongoConnectionPromise = null;
